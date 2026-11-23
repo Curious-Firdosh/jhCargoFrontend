@@ -8,6 +8,7 @@ import type { CSSProperties } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Check,
   Clock3,
   Globe2,
@@ -16,6 +17,7 @@ import {
   Menu,
   MessageCircle,
   Package,
+  Phone,
   Ship,
   Truck,
   Warehouse,
@@ -167,44 +169,87 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#0c2035] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[1.3fr_1fr_1fr] lg:px-8">
-        <div>
+    <footer className="relative bg-[#0c2035] text-white">
+      <div className="h-1 bg-gradient-to-r from-[#2999cb] via-[#79c8e8] to-transparent" />
+
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_1.2fr] lg:gap-16 lg:px-8 lg:py-16">
+        {/* Brand */}
+        <div className="sm:col-span-2 lg:col-span-1">
           <Logo light />
-          <p className="mt-5 max-w-xs text-sm leading-7 text-slate-300">
+          <p className="mt-5 text-sm font-bold tracking-wide text-white">JH Sea Cargo Services Co. LLC</p>
+          <p className="mt-3 max-w-sm text-sm leading-7 text-slate-300">
             China-to-Dubai sea cargo and logistics, coordinated with care.
           </p>
-        </div>
-        <div>
-          <p className="footer-heading">Explore</p>
-          <div className="mt-4 grid gap-3 text-sm text-slate-300">
-            {navItems.map((item) => (
-              <Link
-                className="transition hover:text-[#79c8e8]"
-                key={item.href}
-                href={item.href}
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="https://wa.me/971503265544"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2999cb] px-5 text-sm font-bold text-white transition hover:bg-[#3aa9dc]"
+            >
+              <MessageCircle size={17} /> WhatsApp us
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-bold text-white transition hover:bg-white/10"
+            >
+              Contact us <ArrowUpRight size={16} />
+            </Link>
           </div>
         </div>
+
+        {/* Explore */}
+        <nav aria-label="Footer">
+          <p className="footer-heading">Explore</p>
+          <ul className="mt-5 grid gap-3 text-sm text-slate-300">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link className="transition hover:text-[#79c8e8]" href={item.href}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Contact */}
         <div>
           <p className="footer-heading">Contact</p>
-          <div className="mt-4 grid gap-3 text-sm text-slate-300">
-            <a href="mailto:info@example.com">info@example.com</a>
-            <span>Dubai, United Arab Emirates</span>
-            <span>China → Dubai logistics</span>
-          </div>
+          <ul className="mt-5 grid gap-4 text-sm text-slate-300">
+            <li className="flex items-start gap-3">
+              <Mail size={17} className="mt-0.5 shrink-0 text-[#79c8e8]" />
+              <a className="min-w-0 break-all transition hover:text-white" href="mailto:import.docs@jhseacargo.com">
+                import.docs@jhseacargo.com
+              </a>
+            </li>
+            <li className="flex items-start gap-3">
+              <Phone size={17} className="mt-0.5 shrink-0 text-[#79c8e8]" />
+              <a className="transition hover:text-white" href="tel:+971503265544">
+                +971 50 326 5544
+              </a>
+            </li>
+            <li className="flex items-start gap-3">
+              <MapPin size={17} className="mt-0.5 shrink-0 text-[#79c8e8]" />
+              <span className="leading-6">Bur Dubai, Dubai, United Arab Emirates</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Clock3 size={17} className="mt-0.5 shrink-0 text-[#79c8e8]" />
+              <span className="leading-6">Mon – Sat, 9:00 AM – 6:00 PM</span>
+            </li>
+          </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 px-6 py-5 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} JH Sea Cargo Services Co. LLC. All rights
-        reserved.
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-5 text-center text-xs text-slate-400 sm:flex-row sm:text-left lg:px-8">
+          <p>© {new Date().getFullYear()} JH Sea Cargo Services Co. LLC. All rights reserved.</p>
+          <p>China → Dubai sea cargo &amp; logistics</p>
+        </div>
       </div>
     </footer>
   );
 }
+
 
 export function SectionIntro({
   eyebrow,
@@ -837,9 +882,9 @@ export function Cta({
 }
 
 export const contactInfo = [
-  { icon: MessageCircle, label: "WhatsApp", value: "+XXX XXX XXXX" },
-  { icon: Mail, label: "Email", value: "info@example.com" },
-  { icon: MapPin, label: "Address", value: "Dubai, United Arab Emirates" },
+  { icon: MessageCircle, label: "WhatsApp", value: "+971 50 326 5544" },
+  { icon: Mail, label: "Email", value: "import.docs@jhseacargo.com" },
+  { icon: MapPin, label: "Address", value: "Bur Dubai, Dubai, United Arab Emirates" },
   {
     icon: Clock3,
     label: "Working Hours",
