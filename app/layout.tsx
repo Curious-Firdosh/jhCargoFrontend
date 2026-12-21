@@ -1,14 +1,24 @@
-import { Inter, Manrope } from 'next/font/google'
+import { DM_Sans, Plus_Jakarta_Sans } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body',
+  display: 'swap',
+})
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-heading',
+  display: 'swap',
+})
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0b3a6b', // change to your brand color
+  themeColor: '#071b2e',
 }
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jhseacargo.com'
@@ -86,7 +96,7 @@ export const metadata: Metadata = {
     images: [ogImage], // same image as Open Graph
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: '/icon.png',
     apple: '/apple-touch-icon.png',
   },
   // verification: { google: 'YOUR_GOOGLE_SEARCH_CONSOLE_CODE' },
@@ -97,7 +107,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: siteName,
   url: siteUrl,
-  logo: `${siteUrl}/images/jh-cargo-og.jpeg`,
+  logo: `${siteUrl}/images/jh-sea-cargo-logo.png`,
   description:
     "Dubai-based sea cargo and freight forwarding for shipments from China to the UAE, including consolidation, warehousing and delivery.",
   address: {
@@ -122,7 +132,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${manrope.variable} antialiased`}>
+      <body className={`${dmSans.variable} ${plusJakarta.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

@@ -30,8 +30,8 @@ export default function HomePage() {
               <p className="animate-rise text-sm font-bold uppercase tracking-[0.25em] text-[#a7e1f5]">
                 China → Dubai sea cargo
               </p>
-              <h1 className="animate-rise delay-100 mt-5 max-w-3xl text-5xl font-extrabold leading-[1.02] tracking-[-0.05em] text-white md:text-7xl">
-                China → Dubai <span className="text-[#79c8e8]">Sea Cargo</span>{" "}
+              <h1 className="animate-rise delay-100 mt-5 max-w-3xl text-5xl font-extrabold leading-[1.08] tracking-[-0.035em] text-white md:text-7xl">
+                China → Dubai <span className="text-[#63d4f2]">Sea Cargo</span>{" "}
                 & Logistics
               </h1>
               <h2 className="animate-rise delay-200 mt-6 text-xl font-semibold text-white md:text-2xl">
@@ -81,7 +81,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <section id="services" className="bg-[#f5fbfd] section-pad">
+        <section id="services" className="scroll-mt-24 bg-[#f5fbfd] section-pad">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <SectionIntro
               eyebrow="Our services"
@@ -120,7 +120,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="bg-[#f5fbfd] section-pad">
+        <section className="section-pad bg-white">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <SectionIntro
               eyebrow="Strategic partnerships"
@@ -130,23 +130,23 @@ export default function HomePage() {
 
             <div className="mt-14 grid gap-6 lg:grid-cols-2">
               {/* China Partner */}
-              <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl">
+              <article className="group relative overflow-hidden rounded-2xl border border-[#dce8ee] bg-[#fbfdfe] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#9bd9eb] hover:bg-white hover:shadow-[0_18px_40px_rgba(12,32,53,0.08)]">
                 <div className="absolute right-0 top-0 h-32 w-32 translate-x-10 -translate-y-10 rounded-full bg-cyan-50 transition-transform duration-500 group-hover:scale-150" />
 
                 <div className="relative">
                   <div className="mb-8 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-cyan-800">
-                      <span className="h-1.5 w-1.5 rounded-full bg-cyan-600" />
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#e8f6fb] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#0077b3]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#0088cc]" />
                       Origin Logistics
                     </span>
 
-                    <span className="text-sm font-medium text-slate-400">
+                    <span className="text-sm font-semibold text-slate-400">
                       01
                     </span>
                   </div>
 
                   <div className="mb-7 flex items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xl">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[#dce8ee] bg-white text-xl shadow-sm">
                       🇨🇳
                     </div>
 
@@ -160,7 +160,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <h3 className="max-w-lg text-2xl font-semibold tracking-tight text-slate-900">
+                  <h3 className="max-w-lg text-2xl font-bold tracking-[-0.025em] text-[#0d2238]">
                     Shaoxing High Rise Logistics Co., LTD
                   </h3>
 
@@ -173,7 +173,7 @@ export default function HomePage() {
                   <div className="mt-8 border-t border-slate-100 pt-5">
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-slate-400">Partnership focus</span>
-                      <span className="font-medium text-slate-700">
+                      <span className="font-semibold text-[#0d2238]">
                         Origin Operations
                       </span>
                     </div>
@@ -182,7 +182,7 @@ export default function HomePage() {
               </article>
 
               {/* Dubai Partner */}
-              <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl">
+              <article className="group relative overflow-hidden rounded-2xl border border-[#dce8ee] bg-[#fbfdfe] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#9bd9eb] hover:bg-white hover:shadow-[0_18px_40px_rgba(12,32,53,0.08)]">
                 <div className="absolute right-0 top-0 h-32 w-32 translate-x-10 -translate-y-10 rounded-full bg-amber-50 transition-transform duration-500 group-hover:scale-150" />
 
                 <div className="relative">
@@ -192,13 +192,13 @@ export default function HomePage() {
                       Warehousing
                     </span>
 
-                    <span className="text-sm font-medium text-slate-400">
+                    <span className="text-sm font-semibold text-slate-400">
                       02
                     </span>
                   </div>
 
                   <div className="mb-7 flex items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xl">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[#dce8ee] bg-white text-xl shadow-sm">
                       🇦🇪
                     </div>
 
@@ -212,7 +212,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <h3 className="max-w-lg text-2xl font-semibold tracking-tight text-slate-900">
+                  <h3 className="max-w-lg text-2xl font-bold tracking-[-0.025em] text-[#0d2238]">
                     ZAFCO Group Holdings Ltd
                   </h3>
 
@@ -224,31 +224,13 @@ export default function HomePage() {
                   <div className="mt-8 border-t border-slate-100 pt-5">
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-slate-400">Partnership focus</span>
-                      <span className="font-medium text-slate-700">
+                      <span className="font-semibold text-[#0d2238]">
                         Warehousing & Storage
                       </span>
                     </div>
                   </div>
                 </div>
               </article>
-            </div>
-
-            {/* Bottom statement */}
-            <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white px-7 py-6 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-sm font-semibold text-slate-900">
-                  One network. Multiple logistics capabilities.
-                </p>
-                <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">
-                  Our partner network extends our operational capabilities
-                  across origin, storage, and destination markets.
-                </p>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                Trusted network
-              </div>
             </div>
           </div>
         </section>

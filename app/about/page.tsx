@@ -88,10 +88,10 @@ export default function AboutPage() {
           <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-40 lg:px-8 lg:pb-24">
             <div className="max-w-4xl">
               <span className="eyebrow text-[#a7e1f5]">About JH Sea Cargo</span>
-              <h1 className="mt-5 text-5xl font-extrabold leading-[.98] tracking-[-.055em] text-white sm:text-6xl md:text-7xl lg:text-[5.7rem]">
+              <h1 className="mt-5 text-5xl font-extrabold leading-[1.2] tracking-[-.04em] text-white sm:text-6xl md:text-7xl lg:text-[5.25rem]">
                 Built Through Experience.
                 <br />
-                <span className="text-[#a7e1f5]">Driven by Better Logistics.</span>
+                <span className="text-[#8ce0f7]">Driven by Better Logistics.</span>
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-white/85 md:text-xl">
                 The People, Purpose and Journey Behind JH Sea Cargo
@@ -110,10 +110,10 @@ export default function AboutPage() {
           <span className="pointer-events-none absolute bottom-8 right-8 hidden text-[10px] font-bold uppercase tracking-[.3em] text-white/60 md:block">Dubai · United Arab Emirates</span>
         </section>
 
-        <section id="who-we-are" className="section-pad scroll-mt-8">
+        <section id="who-we-are" className="section-pad scroll-mt-24">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[.92fr_1.08fr] lg:gap-20 lg:px-8">
             <div className="max-w-xl">
-              <span className="eyebrow">Who we are</span>
+              <span className="eyebrow-lg">Who we are?</span>
               <h2 className="section-title mt-4">A Company Built Around Responsibility</h2>
               <p className="mt-6 text-base leading-8 text-slate-600">JH Sea Cargo Services Co. LLC is a Dubai-based logistics company focused on creating dependable and practical solutions for businesses moving cargo across borders.</p>
               <p className="mt-4 text-base leading-8 text-slate-600">Our journey has been shaped by real operational experience, strong industry relationships and a clear understanding of what customers expect from a logistics partner.</p>
@@ -135,7 +135,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071b2e]/95 via-[#071b2e]/85 to-[#071b2e]/45" />
           <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
             <div className="max-w-3xl text-white">
-              <span className="eyebrow text-[#a7e1f5]">Our story</span>
+              <span className="eyebrow-lg text-[#8ce0f7]">Our story</span>
               <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.04] tracking-[-.05em] sm:text-5xl md:text-6xl">From Behind the Scenes to Our Own Name</h2>
               <div className="mt-8 grid gap-5 text-[15px] leading-7 text-white/80 md:text-base md:leading-8">
                 <p>Every company has a starting point. For JH Sea Cargo, the journey began by working behind the scenes coordinating logistics, understanding customer requirements and building relationships within the industry.</p>

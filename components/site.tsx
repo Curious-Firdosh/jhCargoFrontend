@@ -91,21 +91,63 @@ const journeySteps = [
   },
 ];
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({
+  light = false,
+  size = "md",
+}: {
+  light?: boolean;
+  size?: "sm" | "md" | "lg";
+}) {
+  const dimensions =
+    size === "lg"
+      ? { box: "h-12 w-14", imgW: 64, imgH: 54, text: "text-[21px]", sub: "text-[10px]" }
+      : size === "sm"
+        ? { box: "h-9 w-11", imgW: 48, imgH: 40, text: "text-[16px]", sub: "text-[9px]" }
+        : { box: "h-10 w-12", imgW: 54, imgH: 45, text: "text-[18px]", sub: "text-[9.5px]" };
+
   return (
     <Link
       href="/"
-      className={`flex items-center gap-2.5 ${light ? "text-white" : "text-[#10263f]"}`}
+      className={`group inline-flex items-center gap-3 ${light ? "text-white" : "text-[#0d2238]"}`}
       aria-label="JH Sea Cargo home"
     >
-      <span className="grid size-10 place-items-center rounded-xl bg-[#79c8e8] text-[#10263f] shadow-sm">
-        <Package size={21} strokeWidth={2.5} />
+      <span
+        className={`relative flex ${dimensions.box} shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105`}
+      >
+        <Image
+          src="/images/jh-sea-cargo-logo.png"
+          alt="JH Sea Cargo logo"
+          width={dimensions.imgW}
+          height={dimensions.imgH}
+          priority
+          className="h-full w-full object-contain drop-shadow-[0_2px_10px_rgba(0,196,238,0.28)]"
+        />
       </span>
-      <span className="text-[17px] font-extrabold tracking-[-0.04em]">
-        JH{" "}
-        <span className={light ? "text-[#a7e1f5]" : "text-[#2999cb]"}>
-          SEA CARGO
+      <span className="flex flex-col leading-none">
+        <span
+          className={`${dimensions.text} font-extrabold tracking-[-0.03em]`}
+          style={{ fontFamily: "var(--font-heading), 'Plus Jakarta Sans', sans-serif" }}
+        >
+          JH{" "}
+          <span
+            className={
+              light
+                ? "bg-gradient-to-r from-[#5fd6f5] to-[#00c4ee] bg-clip-text text-transparent"
+                : "text-[#0088cc]"
+            }
+          >
+            SEA CARGO
+          </span>
         </span>
+        {size === "lg" && (
+          <span
+            className={`${dimensions.sub} mt-1.5 font-semibold uppercase tracking-[0.22em] ${
+              light ? "text-slate-300/80" : "text-slate-500"
+            }`}
+          >
+            China · Dubai Logistics
+          </span>
+        )}
       </span>
     </Link>
   );
@@ -114,12 +156,23 @@ export function Logo({ light = false }: { light?: boolean }) {
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="site-header absolute inset-x-0 top-0 z-30">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
+    <header
+      className={`site-header fixed inset-x-0 top-0 z-50 ${scrolled ? "is-scrolled" : ""}`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
         <Logo light />
         <nav
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-9 md:flex"
           aria-label="Main navigation"
         >
           {navItems.map((item) => (
@@ -134,21 +187,22 @@ export function Header() {
         </nav>
         <Link
           href="/contact"
-          className="hidden rounded-full bg-[#79c8e8] px-5 py-2.5 text-sm font-bold text-[#10263f] shadow-lg shadow-[#03233d]/20 transition hover:-translate-y-0.5 hover:bg-white md:block"
+          className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00c4ee] to-[#63d4f2] px-5 py-2.5 text-sm font-bold text-[#071b2e] shadow-lg shadow-[#00a8e0]/20 transition hover:-translate-y-0.5 hover:brightness-105 md:inline-flex"
         >
-          Request a quote <ArrowRight className="ml-1 inline" size={15} />
+          Request a quote <ArrowRight size={15} />
         </Link>
         <button
-          className="rounded-lg p-2 text-white md:hidden"
+          className="rounded-lg p-2 text-white transition hover:bg-white/10 md:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
         >
           {open ? <X /> : <Menu />}
         </button>
       </div>
       {open && (
         <nav
-          className="mx-4 rounded-2xl border border-white/15 bg-[#10263f]/95 p-3 shadow-2xl backdrop-blur md:hidden"
+          className="mx-4 mb-3 rounded-2xl border border-white/15 bg-[#071a2e]/95 p-3 shadow-2xl backdrop-blur-lg md:hidden"
           aria-label="Mobile navigation"
         >
           {navItems.map((item) => (
@@ -156,11 +210,22 @@ export function Header() {
               onClick={() => setOpen(false)}
               key={item.href}
               href={item.href}
-              className="block rounded-xl px-4 py-3 font-semibold text-white hover:bg-white/10"
+              className={`block rounded-xl px-4 py-3 text-sm font-semibold transition ${
+                pathname === item.href
+                  ? "bg-[#00c4ee]/15 text-[#79d2ee]"
+                  : "text-white hover:bg-white/10"
+              }`}
             >
               {item.label}
             </Link>
           ))}
+          <Link
+            onClick={() => setOpen(false)}
+            href="/contact"
+            className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00c4ee] to-[#63d4f2] px-4 py-3 text-sm font-bold text-[#071b2e]"
+          >
+            Request a quote <ArrowRight size={15} />
+          </Link>
         </nav>
       )}
     </header>
@@ -169,43 +234,118 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="relative bg-[#0c2035] text-white">
-      <div className="h-1 bg-gradient-to-r from-[#2999cb] via-[#79c8e8] to-transparent" />
+    <footer className="relative isolate overflow-hidden bg-[#061626] text-white">
+      {/* Top brand gradient accent matching the uploaded logo */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#0b3a6b] via-[#0099d8] to-[#00d1f2]" />
 
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_1.2fr] lg:gap-16 lg:px-8 lg:py-16">
-        {/* Brand */}
-        <div className="sm:col-span-2 lg:col-span-1">
-          <Logo light />
-          <p className="mt-5 text-sm font-bold tracking-wide text-white">JH Sea Cargo Services Co. LLC</p>
-          <p className="mt-3 max-w-sm text-sm leading-7 text-slate-300">
-            China-to-Dubai sea cargo and logistics, coordinated with care.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+      {/* Ambient radial glow + subtle watermark logo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[32rem] w-[32rem] rounded-full bg-[#00a8e0]/[0.09] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#005f99]/[0.14] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[-3rem] top-1/2 -z-10 hidden w-[26rem] -translate-y-1/2 opacity-[0.06] lg:block"
+      >
+        <Image
+          src="/images/jh-sea-cargo-logo.png"
+          alt=""
+          width={420}
+          height={350}
+          className="h-auto w-full object-contain"
+        />
+      </div>
+
+      {/* Top banner uniting the logo & quick action */}
+      <div className="border-b border-white/[0.08]">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-10 sm:flex-row sm:items-center lg:px-8">
+          <div className="flex items-center gap-4">
+            <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#00c4ee]/25 bg-white/[0.04] p-2 shadow-[0_0_28px_rgba(0,196,238,0.14)] backdrop-blur-sm">
+              <Image
+                src="/images/jh-sea-cargo-logo.png"
+                alt="JH Sea Cargo emblem"
+                width={52}
+                height={44}
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#5fd6f5]">
+                China ⇄ Dubai Sea Freight
+              </p>
+              <p className="mt-1 text-lg font-bold tracking-[-0.02em] text-white sm:text-xl">
+                Ready to move your next shipment?
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
             <a
               href="https://wa.me/971503265544"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2999cb] px-5 text-sm font-bold text-white transition hover:bg-[#3aa9dc]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#00b8e6] to-[#0088cc] px-5 text-sm font-bold text-white shadow-lg shadow-[#0088cc]/25 transition hover:-translate-y-0.5 hover:brightness-110"
             >
-              <MessageCircle size={17} /> WhatsApp us
+              <MessageCircle size={16} /> WhatsApp Us
             </a>
             <Link
               href="/contact"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-bold text-white transition hover:bg-white/10"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-[#5fd6f5]/60 hover:bg-white/[0.09]"
             >
-              Contact us <ArrowUpRight size={16} />
+              Request a Quote <ArrowUpRight size={15} />
             </Link>
           </div>
         </div>
+      </div>
 
-        {/* Explore */}
-        <nav aria-label="Footer">
-          <p className="footer-heading">Explore</p>
-          <ul className="mt-5 grid gap-3 text-sm text-slate-300">
+      {/* Main footer columns */}
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.35fr_.7fr_.9fr_1.2fr] lg:gap-12 lg:px-8 lg:py-16">
+        {/* Brand column */}
+        <div className="sm:col-span-2 lg:col-span-1">
+          <Logo light size="lg" />
+          <p className="mt-5 max-w-xs text-sm leading-7 text-slate-300/90">
+            JH Sea Cargo Services Co. LLC delivers dependable sea freight, cargo consolidation,
+            JAFZA warehousing, and Dubai last-mile delivery from China to the UAE.
+          </p>
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#00c4ee]/20 bg-[#00c4ee]/[0.07] px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#79d2ee]">
+            <Globe2 size={14} className="text-[#00c4ee]" />
+            Bur Dubai, United Arab Emirates
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <nav aria-label="Footer navigation">
+          <p className="footer-heading">Company</p>
+          <ul className="mt-5 grid gap-3.5 text-sm text-slate-300">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link className="transition hover:text-[#79c8e8]" href={item.href}>
+                <Link
+                  className="group inline-flex items-center gap-1.5 transition hover:text-white"
+                  href={item.href}
+                >
+                  <span className="h-px w-0 bg-[#00c4ee] transition-all duration-200 group-hover:w-3" />
                   {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Services */}
+        <nav aria-label="Footer services">
+          <p className="footer-heading">Services</p>
+          <ul className="mt-5 grid gap-3.5 text-sm text-slate-300">
+            {serviceItems.map((service) => (
+              <li key={service.title}>
+                <Link
+                  className="group inline-flex items-center gap-1.5 transition hover:text-white"
+                  href="/#services"
+                >
+                  <span className="h-px w-0 bg-[#00c4ee] transition-all duration-200 group-hover:w-3" />
+                  {service.title}
                 </Link>
               </li>
             ))}
@@ -214,36 +354,53 @@ export function Footer() {
 
         {/* Contact */}
         <div>
-          <p className="footer-heading">Contact</p>
+          <p className="footer-heading">Get in Touch</p>
           <ul className="mt-5 grid gap-4 text-sm text-slate-300">
             <li className="flex items-start gap-3">
-              <Mail size={17} className="mt-0.5 shrink-0 text-[#79c8e8]" />
-              <a className="min-w-0 break-all transition hover:text-white" href="mailto:import.docs@jhseacargo.com">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-[#5fd6f5]">
+                <Mail size={15} />
+              </span>
+              <a
+                className="min-w-0 break-all pt-1 transition hover:text-white"
+                href="mailto:import.docs@jhseacargo.com"
+              >
                 import.docs@jhseacargo.com
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <Phone size={17} className="mt-0.5 shrink-0 text-[#79c8e8]" />
-              <a className="transition hover:text-white" href="tel:+971503265544">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-[#5fd6f5]">
+                <Phone size={15} />
+              </span>
+              <a className="pt-1 transition hover:text-white" href="tel:+971503265544">
                 +971 50 326 5544
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <MapPin size={17} className="mt-0.5 shrink-0 text-[#79c8e8]" />
-              <span className="leading-6">Bur Dubai, Dubai, United Arab Emirates</span>
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-[#5fd6f5]">
+                <MapPin size={15} />
+              </span>
+              <span className="pt-0.5 leading-6">
+                107, Toronto Building, Al Souq Al Kabeer, Bur Dubai, UAE
+              </span>
             </li>
             <li className="flex items-start gap-3">
-              <Clock3 size={17} className="mt-0.5 shrink-0 text-[#79c8e8]" />
-              <span className="leading-6">Mon – Sat, 9:00 AM – 6:00 PM</span>
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-[#5fd6f5]">
+                <Clock3 size={15} />
+              </span>
+              <span className="pt-1 leading-6">Mon – Sat · 9:00 AM – 6:00 PM</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      {/* Bottom bar */}
+      <div className="border-t border-white/[0.08] bg-[#04101d]/70">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-5 text-center text-xs text-slate-400 sm:flex-row sm:text-left lg:px-8">
           <p>© {new Date().getFullYear()} JH Sea Cargo Services Co. LLC. All rights reserved.</p>
-          <p>China → Dubai sea cargo &amp; logistics</p>
+          <p className="flex items-center gap-2 text-slate-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00c4ee]" />
+            China → Dubai Sea Cargo &amp; Freight Forwarding
+          </p>
         </div>
       </div>
     </footer>
@@ -333,9 +490,11 @@ export function Services() {
             key={title}
             className="
                 group
+                flex
                 w-[85%]
                 shrink-0
                 snap-center
+                flex-col
                 overflow-hidden
                 rounded-2xl
                 border
@@ -345,6 +504,7 @@ export function Services() {
                 transition-all
                 duration-300
                 hover:-translate-y-1
+                hover:border-[#9bd9eb]
                 hover:shadow-[0_14px_35px_rgba(16,38,63,0.10)]
 
                 sm:w-[48%]
@@ -384,7 +544,7 @@ export function Services() {
                     bg-white/95
                     text-xs
                     font-extrabold
-                    text-[#2999cb]
+                    text-[#0088cc]
                     shadow-sm
                     backdrop-blur-sm
                   "
@@ -394,22 +554,22 @@ export function Services() {
             </div>
 
             {/* Content */}
-            <div className="p-5">
-              <div className="flex items-start gap-3">
+            <div className="flex flex-1 flex-col p-6">
+              <div className="flex items-start gap-3.5 pb-6">
                 {/* Icon */}
                 <div
                   className="
                       flex
-                      size-9
+                      size-10
                       shrink-0
                       items-center
                       justify-center
-                      rounded-lg
-                      bg-[#eef9fd]
-                      text-[#2999cb]
+                      rounded-xl
+                      bg-[#ebf8fc]
+                      text-[#0088cc]
                       transition-all
                       duration-300
-                      group-hover:bg-[#2999cb]
+                      group-hover:bg-[#0088cc]
                       group-hover:text-white
                     "
                 >
@@ -421,10 +581,10 @@ export function Services() {
                   <h3
                     className="
                         text-lg
-                        font-extrabold
-                        leading-tight
-                        tracking-tight
-                        text-[#10263f]
+                        font-bold
+                        leading-snug
+                        tracking-[-0.02em]
+                        text-[#0d2238]
                       "
                   >
                     {title}
@@ -433,45 +593,30 @@ export function Services() {
                   <p
                     className="
                         mt-2
-                        text-[13px]
+                        text-[14px]
                         leading-6
                         text-slate-500
                       "
                   >
                     {text}
                   </p>
-                  <Link
-                    href="/contact"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#147da9] transition-colors group-hover:text-[#10263f]"
-                    aria-label={`Request a quote for ${title}`}
-                  >
-                    Discuss this service <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
                 </div>
               </div>
 
-              {/* Learn more */}
-              <div
-                className="
-                    mt-5
-                    flex
-                    items-center
-                    gap-2
-                    text-xs
-                    font-bold
-                    tracking-wide
-                    text-[#2999cb]
-                  "
-              >
-                Learn More
-                <ArrowRight
-                  size={14}
-                  className="
-                      transition-transform
-                      duration-300
-                      group-hover:translate-x-1
-                    "
-                />
+              {/* Single clean CTA aligned at card bottom */}
+              <div className="mt-auto border-t border-slate-100 pt-4">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-[#0088cc] transition-colors group-hover:text-[#0d2238]"
+                  aria-label={`Request a quote for ${title}`}
+                >
+                  Discuss this service
+                  <ArrowRight
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </Link>
               </div>
             </div>
           </article>
@@ -595,10 +740,7 @@ export function Process() {
     });
 
   return (
-    <div className="relative mx-auto max-w-5xl">
-      {/* Sticky route tracker: always shows where you are between China and Dubai */}
-      <div className="sticky top-3 z-30 mb-14"></div>
-
+    <div className="relative mx-auto max-w-5xl pt-4">
       {/* Steps */}
       <div>
         {journeySteps.map(({ title, text, icon: Icon, image, alt }, index) => {
@@ -614,13 +756,13 @@ export function Process() {
               }}
               className="relative grid grid-cols-[48px_1fr] items-start gap-x-5 pb-14 md:grid-cols-[1fr_56px_1fr] md:gap-x-10 md:pb-20"
             >
-              {/* Connector to next node (fills as you progress) */}
+              {/* Connector to next node — stops cleanly at top edge of the next/finish-line circle */}
               <span
                 aria-hidden
-                className="absolute -bottom-6 left-6 top-6 w-0.5 -translate-x-1/2 bg-[#d8eaf0] md:left-1/2"
+                className="absolute bottom-0 left-6 top-12 w-0.5 -translate-x-1/2 bg-[#d4e7ee] md:left-1/2"
               >
                 <span
-                  className={`absolute left-0 top-0 w-full bg-[#2999cb] transition-[height] duration-700 ease-out motion-reduce:transition-none ${
+                  className={`absolute left-0 top-0 w-full bg-[#0088cc] transition-[height] duration-700 ease-out motion-reduce:transition-none ${
                     index < active ? "h-full" : "h-0"
                   }`}
                 />
@@ -715,17 +857,17 @@ export function Process() {
         })}
 
         {/* Finish line */}
-        <div className="grid grid-cols-[48px_1fr] items-center gap-x-5 md:grid-cols-[1fr_56px_1fr] md:gap-x-10">
+        <div className="relative z-10 grid grid-cols-[48px_1fr] items-center gap-x-5 md:grid-cols-[1fr_56px_1fr] md:gap-x-10">
           <span
-            className={`col-start-1 grid size-12 place-items-center justify-self-center rounded-full transition-colors duration-500 md:col-start-2 ${
+            className={`relative z-10 col-start-1 grid size-12 place-items-center justify-self-center rounded-full border-4 border-[#f5fbfd] transition-colors duration-500 md:col-start-2 ${
               active === last
-                ? "bg-[#2999cb] text-white shadow-[0_0_0_8px_rgba(41,153,203,0.15)]"
-                : "bg-[#e1eef2] text-[#8aa0aa]"
+                ? "bg-[#0088cc] text-white shadow-[0_0_0_8px_rgba(0,136,204,0.14)]"
+                : "bg-[#d9ebf2] text-[#5e7c8a]"
             }`}
           >
-            <Check size={22} strokeWidth={3} />
+            <Check size={20} strokeWidth={3} />
           </span>
-          <p className="col-start-2 text-lg font-extrabold text-[#10263f] md:col-start-3">
+          <p className="col-start-2 text-lg font-extrabold tracking-[-0.02em] text-[#0d2238] md:col-start-3">
             Delivered to Dubai
           </p>
         </div>
@@ -770,7 +912,7 @@ export function Values({ about = false }: { about?: boolean }) {
     : values;
 
   return (
-    <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+    <div className="ml-auto w-full lg:max-w-[56rem] xl:max-w-[58rem]">
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         {items.map(([title, text], index) => (
           <article

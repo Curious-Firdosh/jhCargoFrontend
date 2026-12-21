@@ -162,7 +162,7 @@ export default function OurJourneySection() {
         {/* Header */}
         <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
           <div>
-            <span className="eyebrow">Our journey</span>
+            <span className="eyebrow-lg">Our journey</span>
             <h2 id="journey-heading" className="section-title mt-4 max-w-3xl">
               Every Step Shaped Who We Are
             </h2>

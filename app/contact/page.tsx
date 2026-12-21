@@ -163,9 +163,9 @@ export default function ContactPage() {
         </section>
 
         {/* C. Form */}
-        <section id="enquiry" className="section-pad scroll-mt-6 bg-[#f5fbfd]">
+        <section id="enquiry" className="section-pad scroll-mt-24 bg-[#f5fbfd]">
           <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 lg:grid-cols-[.8fr_1.2fr] lg:gap-16 lg:px-8">
-            <div className="lg:sticky lg:top-10">
+            <div className="lg:sticky lg:top-28">
               <span className="eyebrow">Contact form</span>
               <h2 className="section-title mt-4">How Can We Help?</h2>
               <p className="mt-5 max-w-lg text-base leading-8 text-slate-600">
@@ -177,7 +177,7 @@ export default function ContactPage() {
         </section>
 
         {/* D. Location: map with floating address card */}
-        <section id="location" className="section-pad scroll-mt-6">
+        <section id="location" className="section-pad scroll-mt-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="max-w-2xl">
               <span className="eyebrow">Find us</span>
