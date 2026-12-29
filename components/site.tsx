@@ -12,14 +12,17 @@ import {
   Check,
   Clock3,
   Globe2,
+  Handshake,
   Mail,
   MapPin,
   Menu,
   MessageCircle,
   Package,
   Phone,
+  ShieldCheck,
   Ship,
   Truck,
+  Users,
   Warehouse,
   X,
 } from "lucide-react";
@@ -876,125 +879,99 @@ export function Process() {
   );
 }
 const values = [
-  [
-    "China–Dubai Expertise",
-    "Specialized logistics solutions designed around cargo moving between China and Dubai.",
-  ],
-  [
-    "Competitive Solutions",
-    "Consolidation and freight options designed to help manage transportation costs efficiently.",
-  ],
-  [
-    "Strategic JAFZA Warehousing",
-    "Secure and flexible storage at Jebel Ali Free Zone for greater control over your cargo.",
-  ],
-  [
-    "Reliable Delivery",
-    "Coordinated delivery solutions from our JAFZA facility to destinations across Dubai.",
-  ],
-  [
-    "Experienced Team",
-    "Professional operations and hands-on support throughout your cargo journey.",
-  ],
-  [
-    "Customer-First Service",
-    "Clear communication, dependable execution and long-term customer relationships.",
-  ],
+  {
+    icon: Globe2,
+    title: "China–Dubai Expertise",
+    text: "Specialized logistics solutions designed around cargo moving between China and Dubai.",
+  },
+  {
+    icon: Package,
+    title: "Competitive Solutions",
+    text: "Consolidation and freight options designed to help manage transportation costs efficiently.",
+  },
+  {
+    icon: Warehouse,
+    title: "Strategic JAFZA Warehousing",
+    text: "Secure and flexible storage at Jebel Ali Free Zone for greater control over your cargo.",
+  },
+  {
+    icon: Truck,
+    title: "Reliable Delivery",
+    text: "Coordinated delivery solutions from our JAFZA facility to destinations across Dubai.",
+  },
+  {
+    icon: Users,
+    title: "Experienced Team",
+    text: "Professional operations and hands-on support throughout your cargo journey.",
+  },
+  {
+    icon: Handshake,
+    title: "Customer-First Service",
+    text: "Clear communication, dependable execution and long-term customer relationships.",
+  },
 ];
+
+const aboutValues = [
+  {
+    icon: ShieldCheck,
+    title: "Reliability",
+    text: "Consistent and dependable service.",
+  },
+  {
+    icon: Handshake,
+    title: "Integrity",
+    text: "Transparency, professionalism and trust.",
+  },
+  {
+    icon: Package,
+    title: "Efficiency",
+    text: "Simpler and more effective logistics.",
+  },
+  {
+    icon: Users,
+    title: "Customer Focus",
+    text: "Our customers remain at the center.",
+  },
+];
+
 export function Values({ about = false }: { about?: boolean }) {
-  const items = about
-    ? [
-        ["Reliability", "Consistent and dependable service."],
-        ["Integrity", "Transparency, professionalism and trust."],
-        ["Efficiency", "Simpler and more effective logistics."],
-        ["Customer Focus", "Our customers remain at the center."],
-      ]
-    : values;
+  const items = about ? aboutValues : values;
 
   return (
-    <div className="ml-auto w-full lg:max-w-[56rem] xl:max-w-[58rem]">
-      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-        {items.map(([title, text], index) => (
+    <div className="mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border border-[#dce8ee] bg-[#dce8ee] shadow-[0_20px_60px_rgba(7,27,46,0.06)]">
+      <div
+        className={`grid gap-px ${
+          about ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"
+        }`}
+      >
+        {items.map(({ icon: Icon, title, text }, index) => (
           <article
             key={title}
-            className="
-              group relative overflow-hidden rounded-2xl
-              border border-[#dce8ed]
-              bg-white
-              p-6 sm:p-7 lg:p-8
-              shadow-[0_4px_20px_rgba(12,32,53,0.04)]
-              transition-all duration-300
-              hover:-translate-y-1
-              hover:border-[#a7dbea]
-              hover:shadow-[0_16px_40px_rgba(12,32,53,0.10)]
-            "
+            className="group relative flex flex-col bg-white p-8 transition-colors duration-300 hover:bg-[#f7fcfe] lg:p-10"
           >
-            {/* Decorative glow */}
-            <div
-              className="
-                pointer-events-none absolute -right-16 -top-16
-                h-36 w-36 rounded-full
-                bg-[#a7e1f5]/20 blur-3xl
-                opacity-0 transition-opacity duration-300
-                group-hover:opacity-100
-              "
+            {/* Top accent line on hover */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#00c4ee] to-[#0077b6] transition-transform duration-300 ease-out group-hover:scale-x-100"
             />
 
-            <div className="relative">
-              {/* Number + line */}
-              <div className="flex items-center gap-3">
-                <span className="text-[10px] font-extrabold tracking-[0.2em] text-[#2999cb]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <span
-                  className="
-                    h-px w-8 bg-[#b8dfe9]
-                    transition-all duration-300
-                    group-hover:w-12
-                    group-hover:bg-[#2999cb]
-                  "
-                />
+            {/* Icon & index row */}
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex size-12 items-center justify-center rounded-2xl border border-[#d6eef7] bg-[#eff9fd] text-[#0088cc] transition-all duration-300 group-hover:border-[#0088cc] group-hover:bg-[#0088cc] group-hover:text-white group-hover:shadow-[0_10px_24px_rgba(0,136,204,0.22)]">
+                <Icon size={22} strokeWidth={1.9} />
               </div>
-
-              {/* Title */}
-              <h3
-                className="
-                  mt-5
-                  text-lg font-extrabold tracking-[-0.025em]
-                  text-[#10263f]
-                  transition-colors duration-300
-                  group-hover:text-[#2999cb]
-                  sm:text-xl
-                "
-              >
-                {title}
-              </h3>
-
-              {/* Description */}
-              <p
-                className="
-                  mt-2
-                  max-w-md
-                  text-[14px] leading-6
-                  text-[#64748b]
-                  sm:text-[15px] sm:leading-7
-                "
-              >
-                {text}
-              </p>
+              <span className="font-mono text-xs font-semibold tracking-[0.16em] text-slate-300 transition-colors duration-300 group-hover:text-[#0088cc]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
             </div>
 
-            {/* Bottom accent */}
-            <span
-              className="
-                absolute bottom-0 left-0
-                h-[3px] w-0
-                bg-[#2999cb]
-                transition-all duration-500
-                group-hover:w-full
-              "
-            />
+            {/* Title & copy */}
+            <h3 className="mt-7 text-[19px] font-bold leading-snug tracking-[-0.02em] text-[#0d2238] transition-colors duration-300 group-hover:text-[#006ea8] lg:text-[20px]">
+              {title}
+            </h3>
+            <p className="mt-3 text-[15px] leading-7 text-slate-600">
+              {text}
+            </p>
           </article>
         ))}
       </div>

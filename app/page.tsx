@@ -96,12 +96,13 @@ export default function HomePage() {
         <section className="section-pad">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <SectionIntro
+              centered
               eyebrow="Why choose us"
               title="A logistics partner focused on what matters"
               text="Professional support, practical solutions and clear communication at every stage of the journey."
             />
 
-            <div className="mt-10">
+            <div className="mt-14">
               <Values />
             </div>
           </div>
