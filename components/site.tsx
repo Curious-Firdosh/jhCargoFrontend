@@ -5,29 +5,33 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronRight,
   Clock3,
   Globe2,
-  Handshake,
   Mail,
   MapPin,
   Menu,
   MessageCircle,
   Package,
   Phone,
-  ShieldCheck,
   Ship,
   Truck,
-  Users,
   Warehouse,
   X,
 } from "lucide-react";
 
 const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact Us" },
+];
+const mobileNavItems = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact Us" },
@@ -156,10 +160,14 @@ export function Logo({
   );
 }
 
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
+const EASE_DRAWER: [number, number, number, number] = [0.32, 0.72, 0, 1];
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -168,70 +176,277 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
-    <header
-      className={`site-header fixed inset-x-0 top-0 z-50 ${scrolled ? "is-scrolled" : ""}`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
-        <Logo light />
-        <nav
-          className="hidden items-center gap-9 md:flex"
-          aria-label="Main navigation"
-        >
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`nav-link ${pathname === item.href ? "active" : ""}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <Link
-          href="/contact"
-          className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00c4ee] to-[#63d4f2] px-5 py-2.5 text-sm font-bold text-[#071b2e] shadow-lg shadow-[#00a8e0]/20 transition hover:-translate-y-0.5 hover:brightness-105 md:inline-flex"
-        >
-          Request a quote <ArrowRight size={15} />
-        </Link>
-        <button
-          className="rounded-lg p-2 text-white transition hover:bg-white/10 md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-      </div>
-      {open && (
-        <nav
-          className="mx-4 mb-3 rounded-2xl border border-white/15 bg-[#071a2e]/95 p-3 shadow-2xl backdrop-blur-lg md:hidden"
-          aria-label="Mobile navigation"
-        >
-          {navItems.map((item) => (
-            <Link
-              onClick={() => setOpen(false)}
-              key={item.href}
-              href={item.href}
-              className={`block rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                pathname === item.href
-                  ? "bg-[#00c4ee]/15 text-[#79d2ee]"
-                  : "text-white hover:bg-white/10"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+    <>
+      <header
+        className={`site-header fixed inset-x-0 top-0 z-50 ${scrolled ? "is-scrolled" : ""}`}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
+          <Logo light />
+          <nav
+            className="hidden items-center gap-9 md:flex"
+            aria-label="Main navigation"
+          >
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`nav-link ${pathname === item.href ? "active" : ""}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
           <Link
-            onClick={() => setOpen(false)}
             href="/contact"
-            className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00c4ee] to-[#63d4f2] px-4 py-3 text-sm font-bold text-[#071b2e]"
+            className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00c4ee] to-[#63d4f2] px-5 py-2.5 text-sm font-bold text-[#071b2e] shadow-lg shadow-[#00a8e0]/20 transition-[transform,filter,box-shadow] duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.97] md:inline-flex"
           >
             Request a quote <ArrowRight size={15} />
           </Link>
-        </nav>
-      )}
-    </header>
+          <button
+            type="button"
+            className="grid size-10 place-items-center rounded-xl text-white transition-[background-color,transform] duration-150 hover:bg-white/10 active:scale-95 md:hidden"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu-drawer"
+          >
+            <Menu size={24} strokeWidth={2} />
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="mobile-drawer"
+            id="mobile-menu-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={
+              reduce
+                ? { opacity: 0 }
+                : { opacity: 0, transform: "translate3d(0, -18px, 0)" }
+            }
+            animate={
+              reduce
+                ? { opacity: 1 }
+                : { opacity: 1, transform: "translate3d(0, 0px, 0)" }
+            }
+            exit={
+              reduce
+                ? { opacity: 0 }
+                : { opacity: 0, transform: "translate3d(0, -14px, 0)" }
+            }
+            transition={{
+              duration: reduce ? 0.16 : 0.3,
+              ease: EASE_DRAWER,
+            }}
+            className="fixed inset-0 z-[70] flex flex-col bg-white text-[#0d2238] md:hidden"
+          >
+            {/* Brand accent hairline drawing across the top */}
+            <motion.div
+              initial={reduce ? { opacity: 0 } : { transform: "scaleX(0)" }}
+              animate={reduce ? { opacity: 1 } : { transform: "scaleX(1)" }}
+              transition={{ duration: reduce ? 0.16 : 0.42, ease: EASE_OUT }}
+              style={{ transformOrigin: "left" }}
+              className="h-[3px] w-full shrink-0 bg-gradient-to-r from-[#0b3a6b] via-[#0099d8] to-[#00d1f2]"
+            />
+
+            {/* Top bar */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.22, delay: 0.04, ease: EASE_OUT }}
+              className="flex h-[74px] shrink-0 items-center justify-between border-b border-[#e4edf2] px-6"
+            >
+              <div onClick={() => setOpen(false)}>
+                <Logo size="sm" />
+              </div>
+              <motion.button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                initial={reduce ? false : { transform: "rotate(-45deg) scale(0.9)" }}
+                animate={reduce ? false : { transform: "rotate(0deg) scale(1)" }}
+                transition={{ duration: 0.26, delay: 0.06, ease: EASE_OUT }}
+                className="grid size-10 place-items-center rounded-full text-[#0d2238] transition-[background-color,transform] duration-150 hover:bg-[#eff6fa] active:scale-95"
+              >
+                <X size={24} strokeWidth={1.9} />
+              </motion.button>
+            </motion.div>
+
+            {/* Scrollable drawer content */}
+            <div className="flex flex-1 flex-col overflow-y-auto px-6 pt-3">
+              <nav aria-label="Mobile navigation" className="divide-y divide-[#e6eff4]">
+                {mobileNavItems.map((item, index) => {
+                  const isActive = item.href !== "/#services" && pathname === item.href;
+                  return (
+                    <motion.div
+                      key={item.href}
+                      initial={
+                        reduce
+                          ? { opacity: 0 }
+                          : { opacity: 0, transform: "translate3d(-14px, 0, 0)" }
+                      }
+                      animate={
+                        reduce
+                          ? { opacity: 1 }
+                          : { opacity: 1, transform: "translate3d(0, 0, 0)" }
+                      }
+                      exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                      transition={{
+                        duration: reduce ? 0.16 : 0.28,
+                        delay: reduce ? 0 : 0.07 + index * 0.045,
+                        ease: EASE_OUT,
+                      }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="group flex items-center justify-between py-5 transition-colors active:opacity-70"
+                        style={{
+                          fontFamily:
+                            "var(--font-heading), 'Plus Jakarta Sans', system-ui, sans-serif",
+                        }}
+                      >
+                        <span
+                          className={`flex items-center gap-3 text-[18px] tracking-[-0.015em] transition-colors ${
+                            isActive
+                              ? "font-bold text-[#0088cc]"
+                              : "font-medium text-[#0d2238] group-hover:text-[#0088cc]"
+                          }`}
+                        >
+                          {isActive && (
+                            <span className="size-1.5 rounded-full bg-[#00c4ee]" />
+                          )}
+                          {item.label}
+                        </span>
+                        <ChevronRight
+                          size={19}
+                          strokeWidth={1.75}
+                          className={`transition-transform duration-200 group-hover:translate-x-1 ${
+                            isActive ? "text-[#0088cc]" : "text-[#4a6478]"
+                          }`}
+                        />
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </nav>
+
+              {/* Dual side-by-side pill actions */}
+              <motion.div
+                initial={
+                  reduce
+                    ? { opacity: 0 }
+                    : { opacity: 0, transform: "translate3d(0, 12px, 0)" }
+                }
+                animate={
+                  reduce
+                    ? { opacity: 1 }
+                    : { opacity: 1, transform: "translate3d(0, 0, 0)" }
+                }
+                exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                transition={{
+                  duration: reduce ? 0.16 : 0.28,
+                  delay: reduce ? 0 : 0.24,
+                  ease: EASE_OUT,
+                }}
+                className="mt-8 grid grid-cols-2 gap-3"
+              >
+                <a
+                  href="https://wa.me/971503265544"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0088cc] bg-white px-4 text-[14px] font-semibold text-[#0088cc] transition-[background-color,transform] duration-150 hover:bg-[#eff9fd] active:scale-[0.97]"
+                  style={{
+                    fontFamily:
+                      "var(--font-heading), 'Plus Jakarta Sans', system-ui, sans-serif",
+                  }}
+                >
+                  <MessageCircle size={16} strokeWidth={2} />
+                  WhatsApp
+                </a>
+                <Link
+                  href="/contact"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#0088cc] to-[#00a8e0] px-4 text-[14px] font-semibold text-white shadow-[0_8px_22px_rgba(0,136,204,0.24)] transition-[filter,transform] duration-150 hover:brightness-105 active:scale-[0.97]"
+                  style={{
+                    fontFamily:
+                      "var(--font-heading), 'Plus Jakarta Sans', system-ui, sans-serif",
+                  }}
+                >
+                  Get a Quote
+                  <ChevronRight size={16} strokeWidth={2.2} />
+                </Link>
+              </motion.div>
+
+              {/* Subtle footer contact details */}
+              <motion.div
+                initial={
+                  reduce
+                    ? { opacity: 0 }
+                    : { opacity: 0, transform: "translate3d(0, 10px, 0)" }
+                }
+                animate={
+                  reduce
+                    ? { opacity: 1 }
+                    : { opacity: 1, transform: "translate3d(0, 0, 0)" }
+                }
+                exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                transition={{
+                  duration: reduce ? 0.16 : 0.28,
+                  delay: reduce ? 0 : 0.3,
+                  ease: EASE_OUT,
+                }}
+                className="mt-auto border-t border-[#e6eff4] pb-8 pt-6"
+              >
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0088cc]">
+                  JH Sea Cargo · Dubai
+                </p>
+                <div className="mt-3 grid gap-2 text-[13.5px] text-slate-600">
+                  <a
+                    href="tel:+971503265544"
+                    className="inline-flex items-center gap-2.5 font-medium text-[#0d2238] transition-colors hover:text-[#0088cc]"
+                  >
+                    <Phone size={15} className="text-[#0088cc]" />
+                    +971 50 326 5544
+                  </a>
+                  <a
+                    href="mailto:import.docs@jhseacargo.com"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#0088cc]"
+                  >
+                    <Mail size={15} className="text-[#0088cc]" />
+                    import.docs@jhseacargo.com
+                  </a>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
 
@@ -879,99 +1094,125 @@ export function Process() {
   );
 }
 const values = [
-  {
-    icon: Globe2,
-    title: "China–Dubai Expertise",
-    text: "Specialized logistics solutions designed around cargo moving between China and Dubai.",
-  },
-  {
-    icon: Package,
-    title: "Competitive Solutions",
-    text: "Consolidation and freight options designed to help manage transportation costs efficiently.",
-  },
-  {
-    icon: Warehouse,
-    title: "Strategic JAFZA Warehousing",
-    text: "Secure and flexible storage at Jebel Ali Free Zone for greater control over your cargo.",
-  },
-  {
-    icon: Truck,
-    title: "Reliable Delivery",
-    text: "Coordinated delivery solutions from our JAFZA facility to destinations across Dubai.",
-  },
-  {
-    icon: Users,
-    title: "Experienced Team",
-    text: "Professional operations and hands-on support throughout your cargo journey.",
-  },
-  {
-    icon: Handshake,
-    title: "Customer-First Service",
-    text: "Clear communication, dependable execution and long-term customer relationships.",
-  },
+  [
+    "China–Dubai Expertise",
+    "Specialized logistics solutions designed around cargo moving between China and Dubai.",
+  ],
+  [
+    "Competitive Solutions",
+    "Consolidation and freight options designed to help manage transportation costs efficiently.",
+  ],
+  [
+    "Strategic JAFZA Warehousing",
+    "Secure and flexible storage at Jebel Ali Free Zone for greater control over your cargo.",
+  ],
+  [
+    "Reliable Delivery",
+    "Coordinated delivery solutions from our JAFZA facility to destinations across Dubai.",
+  ],
+  [
+    "Experienced Team",
+    "Professional operations and hands-on support throughout your cargo journey.",
+  ],
+  [
+    "Customer-First Service",
+    "Clear communication, dependable execution and long-term customer relationships.",
+  ],
 ];
-
-const aboutValues = [
-  {
-    icon: ShieldCheck,
-    title: "Reliability",
-    text: "Consistent and dependable service.",
-  },
-  {
-    icon: Handshake,
-    title: "Integrity",
-    text: "Transparency, professionalism and trust.",
-  },
-  {
-    icon: Package,
-    title: "Efficiency",
-    text: "Simpler and more effective logistics.",
-  },
-  {
-    icon: Users,
-    title: "Customer Focus",
-    text: "Our customers remain at the center.",
-  },
-];
-
 export function Values({ about = false }: { about?: boolean }) {
-  const items = about ? aboutValues : values;
+  const items = about
+    ? [
+        ["Reliability", "Consistent and dependable service."],
+        ["Integrity", "Transparency, professionalism and trust."],
+        ["Efficiency", "Simpler and more effective logistics."],
+        ["Customer Focus", "Our customers remain at the center."],
+      ]
+    : values;
 
   return (
-    <div className="mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border border-[#dce8ee] bg-[#dce8ee] shadow-[0_20px_60px_rgba(7,27,46,0.06)]">
-      <div
-        className={`grid gap-px ${
-          about ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"
-        }`}
-      >
-        {items.map(({ icon: Icon, title, text }, index) => (
+    <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+        {items.map(([title, text], index) => (
           <article
             key={title}
-            className="group relative flex flex-col bg-white p-8 transition-colors duration-300 hover:bg-[#f7fcfe] lg:p-10"
+            className="
+              group relative overflow-hidden rounded-2xl
+              border border-[#dce8ed]
+              bg-white
+              p-6 sm:p-7 lg:p-8
+              shadow-[0_4px_20px_rgba(12,32,53,0.04)]
+              transition-all duration-300
+              hover:-translate-y-1
+              hover:border-[#a7dbea]
+              hover:shadow-[0_16px_40px_rgba(12,32,53,0.10)]
+            "
           >
-            {/* Top accent line on hover */}
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#00c4ee] to-[#0077b6] transition-transform duration-300 ease-out group-hover:scale-x-100"
+            {/* Decorative glow */}
+            <div
+              className="
+                pointer-events-none absolute -right-16 -top-16
+                h-36 w-36 rounded-full
+                bg-[#a7e1f5]/20 blur-3xl
+                opacity-0 transition-opacity duration-300
+                group-hover:opacity-100
+              "
             />
 
-            {/* Icon & index row */}
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex size-12 items-center justify-center rounded-2xl border border-[#d6eef7] bg-[#eff9fd] text-[#0088cc] transition-all duration-300 group-hover:border-[#0088cc] group-hover:bg-[#0088cc] group-hover:text-white group-hover:shadow-[0_10px_24px_rgba(0,136,204,0.22)]">
-                <Icon size={22} strokeWidth={1.9} />
+            <div className="relative">
+              {/* Number + line */}
+              <div className="flex items-center gap-3">
+                <span className="text-[10px] font-extrabold tracking-[0.2em] text-[#2999cb]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <span
+                  className="
+                    h-px w-8 bg-[#b8dfe9]
+                    transition-all duration-300
+                    group-hover:w-12
+                    group-hover:bg-[#2999cb]
+                  "
+                />
               </div>
-              <span className="font-mono text-xs font-semibold tracking-[0.16em] text-slate-300 transition-colors duration-300 group-hover:text-[#0088cc]">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+
+              {/* Title */}
+              <h3
+                className="
+                  mt-5
+                  text-lg font-extrabold tracking-[-0.025em]
+                  text-[#10263f]
+                  transition-colors duration-300
+                  group-hover:text-[#2999cb]
+                  sm:text-xl
+                "
+              >
+                {title}
+              </h3>
+
+              {/* Description */}
+              <p
+                className="
+                  mt-2
+                  max-w-md
+                  text-[14px] leading-6
+                  text-[#64748b]
+                  sm:text-[15px] sm:leading-7
+                "
+              >
+                {text}
+              </p>
             </div>
 
-            {/* Title & copy */}
-            <h3 className="mt-7 text-[19px] font-bold leading-snug tracking-[-0.02em] text-[#0d2238] transition-colors duration-300 group-hover:text-[#006ea8] lg:text-[20px]">
-              {title}
-            </h3>
-            <p className="mt-3 text-[15px] leading-7 text-slate-600">
-              {text}
-            </p>
+            {/* Bottom accent */}
+            <span
+              className="
+                absolute bottom-0 left-0
+                h-[3px] w-0
+                bg-[#2999cb]
+                transition-all duration-500
+                group-hover:w-full
+              "
+            />
           </article>
         ))}
       </div>
